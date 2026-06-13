@@ -1,0 +1,77 @@
+<%- include('../partials/site-head', { title }) %>
+<%- include('../partials/site-nav') %>
+
+<main class="site-main detail-layout">
+  <article class="article-detail">
+    <% if (article.cover) { %>
+      <img class="detail-cover" src="<%= article.cover %>" alt="<%= article.title %>">
+    <% } else { %>
+      <div class="detail-cover detail-cover--fallback">
+        <span>1688 Virtual shop</span>
+        <strong>VR</strong>
+      </div>
+    <% } %>
+    <h1><%= article.title %></h1>
+    <p class="article-meta">
+      作者：<%= article.author ? article.author.username : '未知作者' %>
+      <span>/</span>
+      发布时间：<%= formatDate(article.publishDate) %>
+      <span>/</span>
+      分类：<%= article.category %>
+    </p>
+    <div class="article-content">
+      <%- article.content %>
+    </div>
+
+    <section id="comments" class="comments">
+      <h2>评论列表</h2>
+      <%- include('../partials/flash') %>
+      <% comments.forEach((comment) => { %>
+        <div class="comment-item">
+          <div class="comment-head">
+            <strong><%= comment.nickname %></strong>
+            <span><%= formatDate(comment.createdAt) %></span>
+          </div>
+          <p><%= comment.content %></p>
+        </div>
+      <% }) %>
+      <% if (!comments.length) { %>
+        <p class="empty-text">暂无评论，欢迎发表第一条评论。</p>
+      <% } %>
+    </section>
+
+    <section id="comment-form" class="comment-form">
+      <h2>发表评论</h2>
+      <% if (currentUser) { %>
+        <form action="/article/<%= article._id %>/comments" method="post">
+          <label>
+            <span>当前用户</span>
+            <input type="text" value="<%= currentUser.username %>" disabled>
+          </label>
+          <label>
+            <span>评论内容</span>
+            <textarea name="content" rows="5" placeholder="请输入评论内容"></textarea>
+          </label>
+          <button type="submit">发布评论</button>
+        </form>
+      <% } else { %>
+        <div class="login-required">
+          评论功能需要登录后使用。
+          <a href="/admin/login">立即登录</a>
+        </div>
+      <% } %>
+    </section>
+  </article>
+
+  <aside class="latest-panel">
+    <h2>最新博文</h2>
+    <% latest.forEach((item) => { %>
+      <a href="/article/<%= item._id %>">
+        <strong><%= item.title %></strong>
+        <span><%= formatDate(item.publishDate) %></span>
+      </a>
+    <% }) %>
+  </aside>
+</main>
+
+<%- include('../partials/site-footer') %>

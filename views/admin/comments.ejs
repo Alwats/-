@@ -1,0 +1,51 @@
+<%- include('../partials/admin-head', { title }) %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar', { active }) %>
+  <div class="admin-main">
+    <%- include('../partials/admin-topbar') %>
+    <main class="admin-content">
+      <%- include('../partials/flash') %>
+      <div class="content-heading">
+        <div>
+          <h1>评论管理</h1>
+          <p>评论列表</p>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>文章</th>
+            <th>昵称</th>
+            <th>评论内容</th>
+            <th>发表时间</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% comments.forEach((comment, index) => { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= comment.article ? comment.article.title : '文章已删除' %></td>
+              <td><%= comment.nickname %></td>
+              <td><%= comment.content %></td>
+              <td><%= formatDate(comment.createdAt) %></td>
+              <td class="table-actions">
+                <form action="/admin/comment-delete/<%= comment._id %>" method="post" onsubmit="return confirm('确定删除该评论吗?')">
+                  <button type="submit">删除</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (!comments.length) { %>
+            <tr>
+              <td colspan="6" class="empty-cell">暂无评论</td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</div>
+<%- include('../partials/admin-footer') %>

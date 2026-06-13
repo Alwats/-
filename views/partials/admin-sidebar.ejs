@@ -1,0 +1,21 @@
+<aside class="admin-sidebar">
+  <div class="admin-logo">博客后台</div>
+  <nav class="admin-menu">
+    <a class="<%= active === 'user' ? 'active' : '' %>" href="/admin/user">
+      <span class="menu-icon">U</span>
+      用户管理
+    </a>
+    <a class="<%= active === 'article' ? 'active' : '' %>" href="/admin/article">
+      <span class="menu-icon">A</span>
+      文章管理
+    </a>
+    <a class="<%= active === 'comment' ? 'active' : '' %>" href="/admin/comment">
+      <span class="menu-icon">C</span>
+      评论管理
+    </a>
+    <a class="<%= active === 'password' ? 'active' : '' %>" href="/admin/password">
+      <span class="menu-icon">P</span>
+      修改密码
+    </a>
+  </nav>
+</aside>

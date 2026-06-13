@@ -1,0 +1,20 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="/">黑马博客</a>
+    <nav class="site-nav">
+      <a href="/">首页</a>
+      <% if (currentUser) { %>
+        <a href="/publish">发布文章</a>
+        <a href="/account/password">修改密码</a>
+        <% if (currentUser.role === 'admin') { %>
+          <a href="/admin/user">后台管理</a>
+        <% } %>
+        <form action="/admin/logout" method="post">
+          <button type="submit">退出</button>
+        </form>
+      <% } else { %>
+        <a href="/admin/login">登录</a>
+      <% } %>
+    </nav>
+  </div>
+</header>

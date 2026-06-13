@@ -1,0 +1,9 @@
+<header class="admin-topbar">
+  <a class="admin-topbar__home" href="/">查看前台</a>
+  <div class="admin-user">
+    <span><%= currentUser ? currentUser.username : '' %></span>
+    <form action="/admin/logout" method="post">
+      <button type="submit">退出</button>
+    </form>
+  </div>
+</header>

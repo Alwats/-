@@ -1,0 +1,55 @@
+<%- include('../partials/site-head', { title }) %>
+<%- include('../partials/site-nav') %>
+
+<main class="site-main">
+  <section class="site-form-panel">
+    <div class="site-form-heading">
+      <h1>发布文章</h1>
+      <p>文章发布后可以在博客首页浏览，发布后不能自行修改。</p>
+    </div>
+    <%- include('../partials/flash') %>
+
+    <form class="site-form" action="/publish" method="post" enctype="multipart/form-data">
+      <label>
+        <span>标题</span>
+        <input type="text" name="title" placeholder="请输入文章标题">
+      </label>
+      <label>
+        <span>作者</span>
+        <input type="text" value="<%= currentUser.username %>" disabled>
+      </label>
+      <label>
+        <span>分类</span>
+        <input type="text" name="category" value="默认分类" placeholder="请输入文章分类">
+      </label>
+      <label>
+        <span>文章封面</span>
+        <input type="file" name="cover" accept="image/*">
+      </label>
+      <label>
+        <span>摘要</span>
+        <textarea name="summary" rows="3" placeholder="可选，留空时自动从正文生成"></textarea>
+      </label>
+      <label>
+        <span>内容</span>
+        <div class="site-editor">
+          <div class="editor-toolbar" aria-label="编辑工具栏">
+            <button type="button" data-before="<p>" data-after="</p>">Paragraph</button>
+            <button type="button" data-before="<strong>" data-after="</strong>">B</button>
+            <button type="button" data-before="<em>" data-after="</em>">I</button>
+            <button type="button" data-before="<blockquote>" data-after="</blockquote>">Quote</button>
+            <button type="button" data-before="<ul><li>" data-after="</li></ul>">List</button>
+          </div>
+          <textarea id="contentEditor" name="content" rows="12" placeholder="请输入文章内容"></textarea>
+        </div>
+      </label>
+      <div class="site-form-actions">
+        <button type="submit">发布文章</button>
+        <a href="/">返回首页</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="/js/editor.js"></script>
+<%- include('../partials/site-footer') %>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 - 博客后台</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <form class="login-card" action="/admin/login" method="post">
+      <h1>登录</h1>
+      <% if (success) { %>
+        <div class="flash flash--success"><%= success %></div>
+      <% } %>
+      <% if (error) { %>
+        <div class="flash flash--error"><%= error %></div>
+      <% } %>
+      <label>
+        <span>邮箱或用户名</span>
+        <input type="text" name="account" value="<%= form.account || '' %>" placeholder="请输入邮箱或用户名" autofocus>
+      </label>
+      <label>
+        <span>密码</span>
+        <input type="password" name="password" placeholder="请输入密码">
+      </label>
+      <div class="login-options">
+        <label class="checkbox">
+          <input type="checkbox" name="remember" value="1" <%= form.remember ? 'checked' : '' %>>
+          <span>记住密码</span>
+        </label>
+        <a href="/admin/password">忘记密码?</a>
+      </div>
+      <button class="login-button" type="submit">登录</button>
+    </form>
+  </main>
+  <footer class="login-footer">&copy; Copyright 2020 - 博客所有权利</footer>
+</body>
+</html>

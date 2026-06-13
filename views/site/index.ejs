@@ -1,0 +1,52 @@
+<%- include('../partials/site-head', { title }) %>
+<%- include('../partials/site-nav') %>
+
+<main class="site-main">
+  <%- include('../partials/flash') %>
+  <section class="site-tools">
+    <div>
+      <h1>文章列表</h1>
+      <p>浏览最新发布的技术文章</p>
+    </div>
+    <form class="site-search" action="/" method="get">
+      <input type="search" name="keyword" value="<%= keyword %>" placeholder="搜索文章">
+      <button type="submit">搜索</button>
+    </form>
+  </section>
+
+  <section class="article-grid">
+    <% articles.forEach((article) => { %>
+      <article class="article-card">
+        <a class="article-cover" href="/article/<%= article._id %>">
+          <% if (article.cover) { %>
+            <img src="<%= article.cover %>" alt="<%= article.title %>">
+          <% } else { %>
+            <span class="cover-title">1688 Virtual shop</span>
+            <span class="cover-mark">VR</span>
+            <span class="cover-subtitle">打造用户体验新路径</span>
+          <% } %>
+        </a>
+        <div class="article-card__body">
+          <h2><a href="/article/<%= article._id %>"><%= article.title %></a></h2>
+          <p class="article-meta">
+            <%= article.author ? article.author.username : '未知作者' %>
+            <span>/</span>
+            <%= formatDate(article.publishDate) %>
+          </p>
+          <p class="article-summary"><%= article.summary || excerpt(article.content, 140) %></p>
+        </div>
+      </article>
+    <% }) %>
+    <% if (!articles.length) { %>
+      <div class="site-empty">暂无文章</div>
+    <% } %>
+  </section>
+
+  <div class="pagination site-pagination">
+    <% for (let i = 1; i <= pages; i += 1) { %>
+      <a class="<%= i === page ? 'active' : '' %>" href="/?page=<%= i %>&keyword=<%= encodeURIComponent(keyword) %>"><%= i %></a>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/site-footer') %>

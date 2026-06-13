@@ -1,0 +1,52 @@
+<%- include('../partials/admin-head', { title }) %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar', { active }) %>
+  <div class="admin-main">
+    <%- include('../partials/admin-topbar') %>
+    <main class="admin-content">
+      <%- include('../partials/flash') %>
+      <div class="content-heading">
+        <div>
+          <h1>用户管理</h1>
+          <p>用户列表</p>
+        </div>
+        <% if (currentUser.role === 'admin') { %>
+          <a class="btn btn-dark" href="/admin/user-edit">新增用户</a>
+        <% } %>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>用户名</th>
+            <th>邮箱</th>
+            <th>角色</th>
+            <th>状态</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach((user, index) => { %>
+            <tr>
+              <td><%= index + 1 %></td>
+              <td><%= user.username %></td>
+              <td><%= user.email %></td>
+              <td><%= roleText(user.role) %></td>
+              <td><%= statusText(user.status) %></td>
+              <td class="table-actions">
+                <a href="/admin/user-edit?id=<%= user._id %>" title="修改">编辑</a>
+                <% if (currentUser.role === 'admin' && String(currentUser._id) !== String(user._id)) { %>
+                  <form action="/admin/user-delete/<%= user._id %>" method="post" onsubmit="return confirm('确定删除该用户吗?')">
+                    <button type="submit" title="删除">删除</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </main>
+  </div>
+</div>
+<%- include('../partials/admin-footer') %>

@@ -1,0 +1,76 @@
+<%- include('../partials/admin-head', { title }) %>
+<div class="admin-shell">
+  <%- include('../partials/admin-sidebar', { active }) %>
+  <div class="admin-main">
+    <%- include('../partials/admin-topbar') %>
+    <main class="admin-content">
+      <%- include('../partials/flash') %>
+      <div class="content-heading">
+        <div>
+          <h1><%= article ? '编辑文章' : '发布新文章' %></h1>
+          <p>填写文章标题、封面和正文内容</p>
+        </div>
+      </div>
+
+      <form class="admin-form article-form" action="/admin/article-edit" method="post" enctype="multipart/form-data">
+        <% if (article) { %>
+          <input type="hidden" name="id" value="<%= article._id %>">
+        <% } %>
+        <label>
+          <span>标题</span>
+          <input type="text" name="title" value="<%= article ? article.title : '' %>" placeholder="请输入文章标题">
+        </label>
+        <label>
+          <span>作者</span>
+          <input type="text" value="<%= article && article.author ? article.author.username : currentUser.username %>" disabled>
+        </label>
+        <label>
+          <span>发布时间</span>
+          <input type="date" name="publishDate" value="<%= article ? formatInputDate(article.publishDate) : formatInputDate(new Date()) %>">
+        </label>
+        <label>
+          <span>分类</span>
+          <input type="text" name="category" value="<%= article ? article.category : '默认分类' %>" placeholder="请输入文章分类">
+        </label>
+        <label>
+          <span>文章封面</span>
+          <input type="file" name="cover" accept="image/*">
+          <% if (article && article.cover) { %>
+            <img class="cover-preview" src="<%= article.cover %>" alt="文章封面">
+          <% } %>
+        </label>
+        <label>
+          <span>摘要</span>
+          <textarea name="summary" rows="3" placeholder="请输入文章摘要"><%= article ? article.summary : '' %></textarea>
+        </label>
+        <label>
+          <span>状态</span>
+          <select name="status">
+            <option value="published" <%= !article || article.status === 'published' ? 'selected' : '' %>>已发布</option>
+            <option value="draft" <%= article && article.status === 'draft' ? 'selected' : '' %>>草稿</option>
+          </select>
+        </label>
+        <label>
+          <span>内容</span>
+          <div class="editor-box">
+            <div class="editor-toolbar" aria-label="编辑工具栏">
+              <button type="button" data-before="<p>" data-after="</p>">Paragraph</button>
+              <button type="button" data-before="<strong>" data-after="</strong>">B</button>
+              <button type="button" data-before="<em>" data-after="</em>">I</button>
+              <button type="button" data-before="<a href=&quot;#&quot;>" data-after="</a>">Link</button>
+              <button type="button" data-before="<blockquote>" data-after="</blockquote>">Quote</button>
+              <button type="button" data-before="<ul><li>" data-after="</li></ul>">List</button>
+            </div>
+            <textarea id="contentEditor" name="content" rows="12" placeholder="请输入文章内容"><%= article ? article.content : '' %></textarea>
+          </div>
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-dark" type="submit">提交</button>
+          <a class="btn" href="/admin/article">返回</a>
+        </div>
+      </form>
+    </main>
+  </div>
+</div>
+<script src="/js/editor.js"></script>
+<%- include('../partials/admin-footer') %>
